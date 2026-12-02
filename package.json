@@ -1,0 +1,61 @@
+{
+  "name": "method",
+  "version": "1.0.0",
+  "description": "TSA Webmaster 2026-27",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "next dev",
+    "build": "next build",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "preview": "node tests/serve-static.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/projectsingularity11/method-TSA.git"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/projectsingularity11/method-TSA/issues"
+  },
+  "homepage": "https://github.com/projectsingularity11/method-TSA#readme",
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "katex": "^0.19.1",
+    "lucide-react": "^1.86.0",
+    "motion": "^14.14.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "overrides": {
+    "@babel/code-frame": "7.27.1",
+    "@babel/core": "7.27.1",
+    "@babel/parser": "7.27.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.56.1",
+    "@tailwindcss/postcss": "^4.1.17",
+    "@types/katex": "^0.16.8",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "^16.0.10",
+    "prettier": "^3.6.2",
+    "tailwindcss": "^4.1.17",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

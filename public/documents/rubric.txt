@@ -1,0 +1,42 @@
+METHOD | WEBMASTER RUBRIC ALIGNMENT
+2027 and 2028 National TSA Conferences, preliminary website
+
+20 | Theme
+Homepage, curriculum and supporting pages form a coherent AI literacy portal for grades 9–12.
+
+30 | Theme challenges
+Learn publishes 3 four-lesson pathways. The 6 browser experiments and 3 applied missions cover mechanisms, academic practice, and responsible use. Progress uses local milestones, completion bars and a concept mastery map.
+
+20 | Website content
+12 original lessons include worked examples, investigations, checks and independent transfer. 50 glossary entries connect terminology to a lesson. The content suite verifies references and question structure.
+
+20 | Layout and navigation
+Persistent Learn, Labs, Missions and Progress links, breadcrumbs, lesson outline, pathway switches, glossary search, footer and mobile menu. Static route and mobile navigation coverage in Playwright.
+
+20 | Graphics and color
+Original geometric mark, probability graph, representation chart, classifier boundaries, and scientific pathway illustrations. Warm-light and charcoal-dark presentation share the same semantics.
+
+10 | Functionality and compatibility
+Static export, seeded sampling, local assessments, laboratory resets, conditional feedback, validated JSON transfer and confirmed reset. See testing notes for tested browsers. Confirm current Edge and the public URL before entry.
+
+10 | Spelling and grammar
+Editable structured curriculum content. The student team should conduct its own final read-through and verify technical language before submission.
+
+10 | Reference page
+Curriculum sources, framework acknowledgments, dependency and font licenses, original-asset record, applicable rules and worksheets. The student team must upload its completed current official copyright and reflection PDFs and attach required written permissions.
+
+10 | Resources and AI Reflection
+Actual development assistance appears in the AI usage log. The student team must complete the official form using its own account of effectiveness, ethical use and contributions.
+
+TOTAL | 150 points
+This is an implementation-to-rubric map. It does not assign scores or certify entry eligibility.
+
+Sources
+Technology Student Association. 2027–2028 High School Webmaster event guide.
+https://www.pca-tsa.org/HS/HS%20-%20Webmaster.pdf
+
+Technology Student Association. Themes and Problems, high school Webmaster.
+https://tsaweb.org/competitions/themes-and-problems?hspage=4
+
+Texas TSA. Copyright, Original Work, and Generative AI Policy.
+https://texastsa.org/wp-content/uploads/2026/10/Copyright-AI-and-Uniqueness-of-Student-Work.pdf

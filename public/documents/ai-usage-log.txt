@@ -1,0 +1,17 @@
+METHOD | DEVELOPMENT AND AI USE RECORD
+December 2, 2026
+
+Tool
+OpenAI Codex generated the initial implementation in response to the user's Method product specification and reference directions.
+
+Work performed by Codex
+- Located the annual TSA challenge, 2027–2028 Webmaster guide, Texas TSA AI policy, curriculum references, and design references.
+- Designed and implemented the Method visual identity, geometric mark, scientific diagrams, static frontend, accessibility controls, and local progress flows.
+- Authored the initial curriculum, examples, assessments, missions, fictional field notes, and explanatory copy. The field notes are invented for instruction. The datasets are computed from documented synthetic rules.
+- Wrote simulation engines, test suites, static hosting instructions, preparation worksheets, and this log.
+
+Verification and limitations
+The repository's testing notes record build and browser checks. Student/team verification, original contributions, permissions, advisor decisions, and final official forms belong to the participating team. This record makes no student authorship or eligibility claim.
+
+Runtime
+The exported site contacts no AI inference service. Every experiment uses authored or synthetic inputs and deterministic browser code.

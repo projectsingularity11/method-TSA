@@ -1,0 +1,7 @@
+.next/
+out/
+test-results/
+playwright-report/
+node_modules/
+package-lock.json
+public/documents/licenses/

@@ -1,0 +1,41 @@
+METHOD | DESIGN REFERENCES
+Consulted December 2, 2026
+
+Amos Blomqvist. LearnHarness. https://github.com/amosblomqvist/learnharness
+The separation between explanation and practice, connected understanding, and interactive demonstrations informed the course and concept map. Method has original curriculum and deterministic browser simulation code.
+
+projectsingularity11. Dead Letter: Night Walk. https://github.com/projectsingularity11/dead-letter
+Earlier project reference for evidence-led cases, local state, and sparse purposeful motion. The style, assets, characters, and clues are specific to Dead Letter.
+
+projectsingularity11. Synapse. https://synapse-pied-xi.vercel.app/
+Earlier project reference for the combination of editorial serif headings, orange research accents, and chapter-based navigation.
+
+Locomotive. GQ & AP The Extraordinary Lab. https://www.awwwards.com/sites/gq-ap-the-extraordinary-lab
+Awwwards Site of the Day reference for presenting a technical mechanism as the centerpiece of an interactive experience.
+
+Brilliant. https://brilliant.org/
+Concepts presented together with manipulable visuals and guided practice.
+
+Linear. https://linear.app/
+Compact navigation, information hierarchy, and clear states in a productive workspace.
+
+Replit. https://replit.com/
+Context and concrete work arranged side by side.
+
+Anthropic. https://www.anthropic.com/
+Warm-neutral editorial typography and restrained research presentation.
+
+Apple. https://www.apple.com/
+Focused hierarchy and readable primary actions.
+
+Figma. https://www.figma.com/
+A central canvas supported by contextual controls.
+
+Vercel. https://vercel.com/
+Clear technical labeling and concise product navigation.
+
+TensorFlow Playground. https://playground.tensorflow.org/
+An adjustable model whose computations are exposed by a plotted decision surface.
+
+Georgia Tech Polo Club. Transformer Explainer. https://poloclub.github.io/transformer-explainer/
+Inspecting intermediate stages and the effect of changing probability settings.

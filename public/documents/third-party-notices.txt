@@ -1,0 +1,23 @@
+METHOD | SOFTWARE AND ASSET NOTICES
+
+Runtime packages and shipped notices
+Next.js — MIT — https://nextjs.org/ — licenses/next.txt
+React — MIT — https://react.dev/ — licenses/react.txt and licenses/react-dom.txt
+Tailwind CSS — MIT — https://tailwindcss.com/ — licenses/tailwindcss.txt
+Motion for React — MIT — https://motion.dev/ — licenses/motion.txt
+Zustand — MIT — https://zustand.docs.pmnd.rs/ — licenses/zustand.txt
+Zod — MIT — https://zod.dev/ — licenses/zod.txt
+Lucide — ISC and MIT — https://lucide.dev/ — licenses/lucide-react.txt
+KaTeX — MIT — https://katex.org/ — licenses/katex.txt
+
+Self-hosted fonts
+Geist Variable — Vercel — SIL Open Font License 1.1 — licenses/geist.txt
+Instrument Serif — Instrument — SIL Open Font License 1.1 — licenses/instrument-serif.txt
+IBM Plex Mono — IBM — SIL Open Font License 1.1 — licenses/ibm-plex-mono.txt
+Font packaging is supplied by Fontsource.
+
+Development tooling
+TypeScript (Apache 2.0), Vitest (MIT), Playwright (Apache 2.0), axe-core (MPL 2.0), ESLint (MIT), and Prettier (MIT) support authoring and testing. The lockfile records their exact versions.
+
+Original asset inventory
+The Method mark and favicon, the social card, probability and pathway graphics, plot rendering, fictional evidence, and synthetic datasets were created for this build with Codex assistance. The references link to external pages. They do not redistribute third-party photos, video, audio, or papers.
