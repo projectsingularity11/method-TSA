@@ -2,7 +2,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
+import { cubicOut } from "../lib/vendor/cubic-out";
+import { MethodMark, Pip } from "./identity";
 import { useProgress } from "../lib/progress";
 
 export function Brand({ onNavigate }: { onNavigate?: () => void } = {}) {
@@ -13,16 +16,7 @@ export function Brand({ onNavigate }: { onNavigate?: () => void } = {}) {
       aria-label="method home"
       onClick={onNavigate}
     >
-      <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
-        <rect width="36" height="36" rx="8" fill="currentColor" />
-        <path
-          d="M7 25V15l7-5v10l7-5V8l8 5v12l-7-5-8 5z"
-          stroke="var(--surface)"
-          strokeWidth="2.2"
-          strokeLinejoin="round"
-          fill="none"
-        />
-      </svg>
+      <MethodMark />
       <span>method</span>
     </Link>
   );
@@ -36,6 +30,8 @@ const links = [
 ];
 export function Header() {
   const path = usePathname();
+  const reduce = useReducedMotion();
+  const activeIndex = links.findIndex(([href]) => path.startsWith(href));
   const load = useProgress((state) => state.load);
   const [open, setOpen] = useState(false);
   const navigation = useRef<HTMLElement>(null);
@@ -73,16 +69,28 @@ export function Header() {
             }
           }}
         >
-          {links.map(([href, label]) => (
-            <Link
-              onClick={() => setOpen(false)}
-              href={href}
-              key={href}
-              aria-current={path.startsWith(href) ? "page" : undefined}
-            >
-              {label}
-            </Link>
-          ))}
+          <LazyMotion features={domAnimation}>
+            <m.span
+              className="nav-indicator"
+              aria-hidden="true"
+              initial={false}
+              animate={{
+                x: Math.max(0, activeIndex) * 100 + "%",
+                opacity: activeIndex < 0 ? 0 : 1,
+              }}
+              transition={{ duration: reduce ? 0 : 0.24, ease: cubicOut }}
+            />
+            {links.map(([href, label]) => (
+              <Link
+                onClick={() => setOpen(false)}
+                href={href}
+                key={href}
+                aria-current={path.startsWith(href) ? "page" : undefined}
+              >
+                <span>{label}</span>
+              </Link>
+            ))}
+          </LazyMotion>
         </nav>
         <div className="header-actions">
           <button
@@ -101,7 +109,7 @@ export function Header() {
             <Moon className="theme-dark" size={17} />
           </button>
           <Link className="button button-dark nav-cta" href="/learn/">
-            Start learning <ArrowUpRight size={15} />
+            Start learning
           </Link>
           <button
             ref={menuButton}
@@ -128,6 +136,7 @@ export function Footer() {
           <Brand />
           <p>Interactive AI literacy for grades 9–12</p>
         </div>
+        <Pip />
         <nav aria-label="Footer navigation">
           <Link href="/glossary/">Glossary</Link>
           <Link href="/references/">References</Link>

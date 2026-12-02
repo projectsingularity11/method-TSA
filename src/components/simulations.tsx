@@ -32,9 +32,6 @@ export function Simulation({
   return (
     <section className="simulation">
       <div className="sim-toolbar">
-        <span className="data-label">
-          <i /> EXPERIMENT WORKSPACE
-        </span>
         <button className="bare" onClick={() => setCycle(cycle + 1)}>
           <RotateCcw size={15} /> Reset
         </button>
@@ -55,6 +52,12 @@ export function Simulation({
 function Tokenization({ onRun }: Run) {
   const [text, setText] = useState(originalText);
   const tokens = tokenize(text);
+  const [selected, setSelected] = useState<number | null>(null);
+  function update(value: string) {
+    setText(value);
+    setSelected(null);
+    if (value.trim() && value !== originalText) onRun?.();
+  }
   return (
     <>
       <label className="field">
@@ -62,17 +65,23 @@ function Tokenization({ onRun }: Run) {
         <textarea
           value={text}
           maxLength={600}
-          onChange={(event) => {
-            setText(event.target.value);
-            if (
-              event.target.value.trim() &&
-              event.target.value !== originalText
-            )
-              onRun?.();
-          }}
+          onChange={(event) => update(event.target.value)}
           rows={3}
         />
       </label>
+      <div className="token-presets">
+        <span>Try:</span>
+        {["wait!", "wait !", "hello  world"].map((example) => (
+          <button
+            key={example}
+            type="button"
+            aria-pressed={text === example}
+            onClick={() => update(example)}
+          >
+            {example}
+          </button>
+        ))}
+      </div>
       <div className="metric-line" aria-live="polite">
         <strong>{tokens.length}</strong> tokens <span>·</span>{" "}
         <strong>{[...text].length}</strong> Unicode code points
@@ -80,8 +89,11 @@ function Tokenization({ onRun }: Run) {
       <div className="token-list" aria-label="Token sequence">
         {tokens.length ? (
           tokens.map((token, index) => (
-            <span
+            <button
+              type="button"
               key={index}
+              aria-pressed={selected === index}
+              onClick={() => setSelected(selected === index ? null : index)}
               className={"token tone-" + (index % 4)}
               title={
                 "Token " +
@@ -92,15 +104,19 @@ function Tokenization({ onRun }: Run) {
               }
             >
               {token.replace(/ /g, "␣").replace(/\n/g, "↵").replace(/\t/g, "⇥")}
-            </span>
+            </button>
           ))
         ) : (
           <p>Enter text to see its token boundaries.</p>
         )}
       </div>
+      <p className="token-inspect" aria-live="polite">
+        {selected === null
+          ? "Select a token to inspect its length."
+          : `Token ${selected + 1} of ${tokens.length} · ${[...tokens[selected]].length} Unicode code points`}
+      </p>
       <p className="hint">
         Each tile is one token. ␣ marks a space, ↵ a line break, and ⇥ a tab.
-        Try typing “wait!”, then “wait !” and compare the token boundaries.
       </p>
     </>
   );

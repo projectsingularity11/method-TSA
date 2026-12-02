@@ -1,22 +1,4 @@
 import { useId } from "react";
-import {
-  Boxes,
-  BrainCircuit,
-  ChartNoAxesCombined,
-  FileSearch,
-  Focus,
-  ScanText,
-} from "lucide-react";
-
-export const labIcons = [
-  ScanText,
-  ChartNoAxesCombined,
-  Focus,
-  Boxes,
-  FileSearch,
-  BrainCircuit,
-];
-
 export function PredictionGraph({ selected }: { selected: number }) {
   const plotId = useId();
   const inputs = [35, 70, 105, 140, 175];
@@ -52,7 +34,7 @@ export function PredictionGraph({ selected }: { selected: number }) {
               key={i + "-" + j}
               d={`M74 ${y} C125 ${y} 148 ${end} 204 ${end}`}
               fill="none"
-              stroke={active ? "#e99463" : "#8f806b"}
+              stroke={active ? "var(--plot-route, #e99463)" : "#8f806b"}
               strokeWidth={active ? 1.5 : 0.75}
               opacity={active ? 0.9 : 0.24}
             />
@@ -68,7 +50,7 @@ export function PredictionGraph({ selected }: { selected: number }) {
               className={active ? "signal-line" : undefined}
               d={`M216 ${y} C268 ${y} 291 ${end} 344 ${end}`}
               fill="none"
-              stroke={active ? "#ffc099" : "#9a806a"}
+              stroke={active ? "var(--plot-peak, #ffc099)" : "#9a806a"}
               strokeWidth={active ? 1.8 : 0.75}
               opacity={active ? 1 : 0.28}
             />
@@ -81,7 +63,7 @@ export function PredictionGraph({ selected }: { selected: number }) {
           cx="70"
           cy={y}
           r={i === 2 ? 5 : 3}
-          fill={i === 2 ? "#ffb88e" : "#a39a85"}
+          fill={i === 2 ? "var(--plot-peak, #ffb88e)" : "#a39a85"}
         />
       ))}
       {middle.map((y, i) => (
@@ -92,7 +74,9 @@ export function PredictionGraph({ selected }: { selected: number }) {
           width="8"
           height="8"
           rx="1"
-          fill={i === 2 ? "#ffb88e" : "#b37b60"}
+          fill={
+            i === 2 ? "var(--plot-peak, #ffb88e)" : "var(--plot-rest, #b37b60)"
+          }
           transform={`rotate(45 209 ${y})`}
         />
       ))}
@@ -104,7 +88,7 @@ export function PredictionGraph({ selected }: { selected: number }) {
               cy={y}
               r="10"
               fill="none"
-              stroke="#e99463"
+              stroke="var(--plot-route, #e99463)"
               opacity=".65"
             />
           )}
@@ -112,7 +96,7 @@ export function PredictionGraph({ selected }: { selected: number }) {
             cx="350"
             cy={y}
             r={i === selected ? 5 : 3}
-            fill={i === selected ? "#ffc099" : "#ad9f89"}
+            fill={i === selected ? "var(--plot-peak, #ffc099)" : "#ad9f89"}
           />
         </g>
       ))}

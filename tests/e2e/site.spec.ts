@@ -359,3 +359,51 @@ test("learner can use keyboard navigation and operate the live demo with reduced
   await expect(menu).toBeFocused();
   await expect(labs).toBeHidden();
 });
+
+test("homepage context and Pip hints respond independently", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Kitchen", exact: true }).click();
+  await expect(page.locator(".instrument-prompt")).toContainText(
+    "She sliced a fresh",
+  );
+  await expect(
+    page.locator(".prob-row").filter({ hasText: "apple" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Sample token" }).click();
+  await expect(
+    page.getByText(/^SAMPLED (APPLE|LEMON|PEACH|TOMATO)$/),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Show Pip’s experiment hint" })
+    .click();
+  await expect(
+    page.getByText("Try raising the temperature.", { exact: false }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Next hint" }).click();
+  await expect(
+    page.getByText("Sample twice at the same temperature.", { exact: false }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Hide Pip’s experiment hint" })
+    .click();
+  await expect(page.locator("#pip-home-hint")).toBeHidden();
+});
+
+test("tokenization presets expose whitespace and allow token inspection", async ({
+  page,
+}) => {
+  await page.goto("/labs/tokenization/");
+  await page.getByRole("button", { name: "wait !", exact: true }).click();
+  const space = page.getByRole("button", { name: "␣", exact: true });
+  await space.click();
+  await expect(space).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByText("Token 2 of 3 · 1 Unicode code points"),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
+  await expect(page.getByLabel("Text to tokenize")).toHaveValue(
+    "The student opened their notebook!",
+  );
+});

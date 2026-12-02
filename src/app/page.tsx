@@ -1,7 +1,5 @@
 import Link from "next/link";
 import {
-  ArrowRight,
-  ArrowUpRight,
   BookOpen,
   FlaskConical,
   Target,
@@ -10,34 +8,15 @@ import {
 import { modules, labs } from "../content/catalog";
 import { lessons } from "../content/lessons";
 import { missions } from "../content/missions";
-import { Probability } from "../components/probability";
-import { PathwayFigure, labIcons } from "../components/visuals";
+import { HomeStage } from "../components/home-stage";
+import { PathwayFigure } from "../components/visuals";
+import { LabArtwork } from "../components/lab-artwork";
 import { ProgressSummary } from "../components/progress-ui";
 
 export default function Home() {
   return (
     <>
-      <section className="hero container">
-        <div className="hero-copy">
-          <h1>
-            Understand
-            <br /> how <em>AI works</em>
-          </h1>
-          <p>
-            Explore artificial intelligence through interactive experiments,
-            practical lessons, and real-world decisions.
-          </p>
-          <div className="actions">
-            <Link className="button button-accent" href="/learn/">
-              Start learning <ArrowUpRight size={17} />
-            </Link>
-            <Link className="text-link" href="/labs/">
-              Explore the labs <ArrowRight size={17} />
-            </Link>
-          </div>
-        </div>
-        <Probability compact />
-      </section>
+      <HomeStage />
       <div className="overview-band">
         <div className="container overview-inner">
           <Link href="/learn/">
@@ -68,7 +47,7 @@ export default function Home() {
         <div className="section-heading">
           <h2>Learning pathways</h2>
           <Link className="text-link" href="/learn/">
-            View curriculum <ArrowUpRight size={17} />
+            View curriculum
           </Link>
         </div>
         <div className="path-grid">
@@ -89,7 +68,6 @@ export default function Home() {
                 </span>
                 <div className="path-title">
                   <h3>{module.title}</h3>
-                  <ArrowUpRight size={19} />
                 </div>
                 <p>{module.description}</p>
               </div>
@@ -102,22 +80,20 @@ export default function Home() {
           <div className="section-heading">
             <h2>Inside the lab</h2>
             <Link className="text-link" href="/labs/">
-              All experiments <ArrowUpRight size={17} />
+              All experiments
             </Link>
           </div>
           <div className="feature-rows">
-            {labs.slice(0, 3).map((lab, index) => {
-              const Icon = labIcons[index];
+            {labs.slice(0, 3).map((lab) => {
               return (
                 <Link key={lab.id} href={"/labs/" + lab.id + "/"}>
                   <div className="feature-icon">
-                    <Icon size={21} />
+                    <LabArtwork id={lab.id} />
                   </div>
                   <div>
                     <h3>{lab.title}</h3>
                     <p>{lab.summary}</p>
                   </div>
-                  <ArrowUpRight size={18} />
                 </Link>
               );
             })}
@@ -129,7 +105,7 @@ export default function Home() {
           <h2>Pick up where you left off</h2>
           <p>Your activity is saved in the browser as you work.</p>
           <Link className="text-link" href="/progress/">
-            View your progress <ArrowRight size={17} />
+            View your progress
           </Link>
         </div>
         <ProgressSummary />

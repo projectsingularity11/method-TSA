@@ -39,3 +39,19 @@ An adjustable model whose computations are exposed by a plotted decision surface
 
 Georgia Tech Polo Club. Transformer Explainer. https://poloclub.github.io/transformer-explainer/
 Inspecting intermediate stages and the effect of changing probability settings.
+
+December 2 redesign
+Mobbin. https://mobbin.com/
+Visual reference for concise collection browsing and organizing a first task around a clear entry point.
+
+D3 Contributors. d3-ease, v3.0.1. https://github.com/d3/d3-ease/blob/v3.0.1/src/cubic.js
+The cubic-out implementation is used for the navigation indicator and probability bars under its BSD 3-Clause license.
+
+Motion. https://github.com/motiondivision/motion
+Open-source transition primitives used for the navigation indicator and simulation feedback.
+
+Brilliant on Mobbin. https://mobbin.com/explore/sections/163c0503-bd04-4c5f-9556-4553e87e8521
+Reference for pairing approachable educational illustration with a clear first action.
+
+OFF+BRAND. Lando Norris. https://www.awwwards.com/sites/lando-norris
+Award-winning reference for assertive display type, a limited signal-color palette, and interaction tied to the subject.

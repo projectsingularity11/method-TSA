@@ -29,7 +29,9 @@ import {
 import { LabStatus, LessonStatus } from "../../components/status";
 import { ProgressPage } from "../../components/progress-ui";
 import { Glossary } from "../../components/glossary-ui";
-import { labIcons, PathwayFigure } from "../../components/visuals";
+import { LabArtwork, MissionArtwork } from "../../components/lab-artwork";
+import { Pip } from "../../components/identity";
+import { PathwayFigure } from "../../components/visuals";
 
 type Props = { params: Promise<{ slug: string[] }> };
 export const dynamicParams = false;
@@ -160,7 +162,6 @@ export default async function Route({ params }: Props) {
                 <span>
                   <Clock size={15} /> {item.minutes} min
                 </span>
-                <ArrowUpRight size={19} />
               </span>
             </Link>
           ))}
@@ -199,7 +200,7 @@ export default async function Route({ params }: Props) {
                     ))}
                 </ol>
                 <Link className="text-link" href={"/learn/" + item.id + "/"}>
-                  Open pathway <ArrowUpRight size={17} />
+                  Open pathway
                 </Link>
               </div>
             </article>
@@ -216,59 +217,69 @@ export default async function Route({ params }: Props) {
     );
   if (route === "labs")
     return (
-      <div className="container page">
+      <div className="container page catalog-page">
         <Breadcrumb items={[["Labs"]]} />
-        <PageIntro
-          title="Interactive labs"
-          description="Change a variable, observe what happens, and explain the result. Every experiment runs in your browser."
-        />
-        <div className="listing">
-          {labs.map((item, index) => {
-            const Icon = labIcons[index];
-            return (
-              <Link key={item.id} href={"/labs/" + item.id + "/"}>
-                <span className="feature-icon">
-                  <Icon size={23} />
-                </span>
-                <div>
-                  <h2>{item.title}</h2>
-                  <p>{item.summary}</p>
-                </div>
-                <span className="list-tail">
-                  <LabStatus id={item.id} />
-                  <ArrowUpRight size={19} />
-                </span>
-              </Link>
-            );
-          })}
+        <div className="catalog-heading">
+          <PageIntro
+            title="Interactive labs"
+            description="Change a variable and see what happens."
+          />
+          <div className="catalog-guide">
+            <Pip />
+            <p>
+              Start with Tokenization to see how a model breaks text into
+              pieces.
+            </p>
+          </div>
+        </div>
+        <div className="lab-catalog">
+          {labs.map((item) => (
+            <Link
+              className="lab-tile"
+              key={item.id}
+              href={"/labs/" + item.id + "/"}
+            >
+              <LabArtwork id={item.id} />
+              <div className="lab-tile-copy">
+                <h2>{item.title}</h2>
+                <p>{item.summary}</p>
+                <LabStatus id={item.id} />
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
     );
   if (route === "missions")
     return (
-      <div className="container page">
+      <div className="container page catalog-page">
         <Breadcrumb items={[["Missions"]]} />
-        <PageIntro
-          title="Applied missions"
-          description="Work through fictional cases, make decisions with evidence, and solve a fresh problem independently."
-        />
-        <div className="mission-cards">
+        <div className="catalog-heading">
+          <PageIntro
+            title="Applied missions"
+            description="Make a decision, examine the evidence, and explain what you would do."
+          />
+          <div className="catalog-guide">
+            <Pip mood="ready" />
+            <p>Each mission ends with a new case to solve on your own.</p>
+          </div>
+        </div>
+        <div className="mission-catalog">
           {missions.map((item, index) => (
-            <article
-              className={"path-card " + modules[(index + 1) % 3].color}
-              key={item.id}
-            >
-              <div className="path-art">
-                <PathwayFigure index={index} />
-              </div>
-              <div className="path-copy">
+            <article className="mission-feature" key={item.id}>
+              <MissionArtwork index={index} />
+              <div className="mission-feature-copy">
                 <span className="path-meta">
                   {item.category} · {item.duration} min
                 </span>
                 <h2>{item.title}</h2>
                 <p>{item.description}</p>
-                <Link className="text-link" href={"/missions/" + item.id + "/"}>
-                  Open mission <ArrowUpRight size={17} />
+                <Link
+                  className="button"
+                  href={"/missions/" + item.id + "/"}
+                  aria-label={"Open mission: " + item.title}
+                >
+                  Open mission
                 </Link>
               </div>
             </article>

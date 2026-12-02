@@ -1,14 +1,35 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, RotateCcw, Shuffle } from "lucide-react";
+import { RotateCcw, Shuffle } from "lucide-react";
 import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
 import dynamic from "next/dynamic";
+import { cubicOut } from "../lib/vendor/cubic-out";
 import { draw, random, softmax } from "../lib/engine";
 import { PredictionGraph } from "./visuals";
 
 const words = ["notebook", "laptop", "textbook", "backpack"];
 const defaults = [2.2, 1.5, 0.8, 0.15];
+const contexts = [
+  {
+    label: "Classroom",
+    prompt: "The student opened their",
+    words,
+    logits: defaults,
+  },
+  {
+    label: "Kitchen",
+    prompt: "She sliced a fresh",
+    words: ["apple", "lemon", "peach", "tomato"],
+    logits: [2.35, 1.8, 1.25, 1.1],
+  },
+  {
+    label: "Outdoors",
+    prompt: "The hikers followed the",
+    words: ["trail", "river", "map", "road"],
+    logits: [2.8, 1.4, 0.9, 0.4],
+  },
+];
 const SoftmaxFormula = dynamic(() => import("./softmax-formula"));
 
 export function Probability({
@@ -18,6 +39,9 @@ export function Probability({
   compact?: boolean;
   onRun?: () => void;
 }) {
+  const [contextIndex, setContextIndex] = useState(0);
+  const context = contexts[contextIndex];
+  const words = context.words;
   const [temp, setTemp] = useState(1);
   const [logits, setLogits] = useState(defaults);
   const [seed, setSeed] = useState(42);
@@ -57,7 +81,7 @@ export function Probability({
           </span>
           {compact ? (
             <Link href="/labs/probability/" aria-label="Open probability lab">
-              <ArrowUpRight size={17} />
+              Open lab
             </Link>
           ) : (
             <button className="bare" onClick={reset}>
@@ -67,8 +91,30 @@ export function Probability({
         </div>
         <div className="instrument-body">
           <div className="graph-wrap">
+            {compact && (
+              <div
+                className="prompt-contexts"
+                role="group"
+                aria-label="Prediction context"
+              >
+                {contexts.map((entry, index) => (
+                  <button
+                    key={entry.label}
+                    type="button"
+                    aria-pressed={index === contextIndex}
+                    onClick={() => {
+                      setContextIndex(index);
+                      setLogits(entry.logits);
+                      setSamples([]);
+                    }}
+                  >
+                    {entry.label}
+                  </button>
+                ))}
+              </div>
+            )}
             <div className="instrument-prompt">
-              The student opened their{" "}
+              {context.prompt}{" "}
               <span>{samples.length ? words[selected] : "___"}</span>
             </div>
             <PredictionGraph selected={selected} />
@@ -93,7 +139,7 @@ export function Probability({
                     className="bar-fill"
                     initial={false}
                     animate={{ width: probabilities[index] * 100 + "%" }}
-                    transition={{ duration: reduce ? 0 : 0.24 }}
+                    transition={{ duration: reduce ? 0 : 0.24, ease: cubicOut }}
                   />
                 </div>
                 <strong>{(probabilities[index] * 100).toFixed(1)}%</strong>

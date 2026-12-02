@@ -24,6 +24,8 @@ import { study } from "../content/transfer";
 import { lessonUrl, useProgress } from "../lib/progress";
 import { Assessment } from "./assessment";
 import { PromptComparison, RedactionExercise } from "./prompt-comparison";
+import { Pip } from "./identity";
+import { LabArtwork, MissionArtwork } from "./lab-artwork";
 import { EvidenceLibrary, Simulation } from "./simulations";
 
 export function Breadcrumb({ items }: { items: [string, string?][] }) {
@@ -309,7 +311,10 @@ export function LabWorkspace({ lab }: { lab: (typeof labs)[number] }) {
   return (
     <div className="container page lab-page">
       <Breadcrumb items={[["Labs", "/labs/"], [lab.title]]} />
-      <PageIntro title={lab.title} description={lab.question} />
+      <div className="lab-intro">
+        <PageIntro title={lab.title} description={lab.question} />
+        <LabArtwork id={lab.id} />
+      </div>
       <Simulation id={lab.id} onRun={() => setRan(true)} />
       <div className="lab-follow">
         <section className="lesson-section">
@@ -334,10 +339,13 @@ export function LabWorkspace({ lab }: { lab: (typeof labs)[number] }) {
           )}
         </section>
         <aside className="example">
-          <h2>How the model works</h2>
+          <div className="lab-guide">
+            <Pip mood={completed ? "ready" : "curious"} />
+            <h2>How the model works</h2>
+          </div>
           <p>{lab.model}</p>
           <Link className="text-link" href="/labs/">
-            More experiments <ArrowRight size={16} />
+            More experiments
           </Link>
         </aside>
       </div>
@@ -474,7 +482,10 @@ export function MissionWorkspace({ mission }: { mission: Mission }) {
                 </details>
               ))}
               <div className="example">
-                <h3>Transfer rubric</h3>
+                <div className="lab-guide">
+                  <Pip mood={answers.at(-1)?.correct ? "ready" : "curious"} />
+                  <h3>Transfer rubric</h3>
+                </div>
                 <p>{mission.rubric}</p>
                 <p>Your draft (self-assessed): {draft}</p>
               </div>
@@ -502,7 +513,20 @@ export function MissionWorkspace({ mission }: { mission: Mission }) {
               <h2 ref={heading} tabIndex={-1}>
                 {step.title}
               </h2>
-              <p>{step.brief}</p>
+              <div className="case-brief">
+                <p>{step.brief}</p>
+                {!step.lab && !step.compare && !step.evidence && (
+                  <MissionArtwork
+                    index={
+                      mission.id === "unreliable-research-assistant"
+                        ? 0
+                        : mission.id === "biased-model"
+                          ? 1
+                          : 2
+                    }
+                  />
+                )}
+              </div>
               {step.lab && (
                 <Simulation
                   id={step.lab}
@@ -511,7 +535,6 @@ export function MissionWorkspace({ mission }: { mission: Mission }) {
                   onRun={() => setRun(true)}
                 />
               )}
-              {step.evidence && <EvidenceLibrary />}
               {step.compare && (
                 <div className="drafts">
                   <div className="example">
@@ -555,17 +578,25 @@ export function MissionWorkspace({ mission }: { mission: Mission }) {
                     : "Run the experiment before recording a decision."}
                 </p>
               )}
-              <Assessment
-                key={"decision-" + position}
-                question={step.question}
-                review={false}
-                disabled={
-                  (!!step.lab && !run) || (transfer && draft.trim().length < 8)
-                }
-                onResult={(correct, choices) =>
-                  setAnswers([...answers, { correct, choices }])
-                }
-              />
+              <div
+                className={step.evidence ? "case-evidence-layout" : undefined}
+              >
+                {step.evidence && (
+                  <EvidenceLibrary key={"evidence-" + position} />
+                )}
+                <Assessment
+                  key={"decision-" + position}
+                  question={step.question}
+                  review={false}
+                  disabled={
+                    (!!step.lab && !run) ||
+                    (transfer && draft.trim().length < 8)
+                  }
+                  onResult={(correct, choices) =>
+                    setAnswers([...answers, { correct, choices }])
+                  }
+                />
+              </div>
               {recorded && (
                 <div className="decision-next">
                   <p>

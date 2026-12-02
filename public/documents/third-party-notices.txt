@@ -21,3 +21,6 @@ TypeScript (Apache 2.0), Vitest (MIT), Playwright (Apache 2.0), axe-core (MPL 2.
 
 Original asset inventory
 The Method mark and favicon, the social card, probability and pathway graphics, plot rendering, fictional evidence, and synthetic datasets were created for this build with Codex assistance. The references link to external pages. They do not redistribute third-party photos, video, audio, or papers.
+
+Animation source reused in the redesign
+d3-ease v3.0.1, cubicOut, by Mike Bostock and Robert Penner — BSD 3-Clause — https://github.com/d3/d3-ease/blob/v3.0.1/src/cubic.js — licenses/d3-ease.txt
