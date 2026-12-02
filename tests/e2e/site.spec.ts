@@ -105,7 +105,7 @@ test("six lab workspaces operate and award completion after interpretation", asy
   await page.getByRole("button", { name: "Train classifier" }).click();
   await expect(page.getByText("23 editable examples")).toBeVisible();
   await expect(page.getByText(/accuracy on 90 unseen/)).toBeVisible();
-  await answer(page, ".lab-follow", ["Blue"]);
+  await answer(page, ".lab-follow", ["Neutral"]);
 
   await page.goto("/labs/representations/");
   await page.getByLabel("Second word").selectOption({ label: "violin" });
@@ -406,4 +406,24 @@ test("tokenization presets expose whitespace and allow token inspection", async 
   await expect(page.getByLabel("Text to tokenize")).toHaveValue(
     "The student opened their notebook!",
   );
+});
+
+test("the Method wordmark opens above the experiment and Pip can glide", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "Method", exact: true }),
+  ).toBeVisible();
+  expect(
+    await page
+      .locator("#prediction")
+      .evaluate((el) => el.getBoundingClientRect().top),
+  ).toBeGreaterThanOrEqual(899);
+  const pip = page.getByRole("button", { name: "Make Pip glide" });
+  await pip.click();
+  await expect(pip.locator(".pip-glide")).toBeVisible();
+  await page.getByRole("link", { name: "Try the demo" }).click();
+  await expect(page).toHaveURL(/#prediction$/);
 });

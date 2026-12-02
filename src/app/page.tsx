@@ -50,10 +50,10 @@ export default function Home() {
             View curriculum
           </Link>
         </div>
-        <div className="path-grid">
+        <div className="pathway-spread">
           {modules.map((module, index) => (
             <Link
-              className={"path-card " + module.color}
+              className="pathway-preview"
               key={module.id}
               href={"/learn/" + module.id + "/"}
             >

@@ -171,19 +171,16 @@ export default async function Route({ params }: Props) {
   }
   if (route === "learn")
     return (
-      <div className="container page">
+      <div className="container page learn-index">
         <Breadcrumb items={[["Learn"]]} />
-        <PageIntro
-          title="Learn by experimenting"
-          description="Start with the fundamentals, then apply what you learn to real decisions about AI."
-        />
-        <div className="path-grid curriculum-grid">
+        <PageIntro title="Learn" />
+        <div className="curriculum-spread">
           {modules.map((item, index) => (
-            <article className={"path-card " + item.color} key={item.id}>
-              <div className="path-art">
+            <article className="curriculum-chapter" key={item.id}>
+              <div className="curriculum-figure">
                 <PathwayFigure index={index} />
               </div>
-              <div className="path-copy">
+              <div className="curriculum-copy">
                 <span className="path-meta">{item.name}</span>
                 <h2>{item.title}</h2>
                 <p>{item.description}</p>

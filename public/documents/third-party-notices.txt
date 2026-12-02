@@ -24,3 +24,6 @@ The Method mark and favicon, the social card, probability and pathway graphics, 
 
 Animation source reused in the redesign
 d3-ease v3.0.1, cubicOut, by Mike Bostock and Robert Penner — BSD 3-Clause — https://github.com/d3/d3-ease/blob/v3.0.1/src/cubic.js — licenses/d3-ease.txt
+
+Animate.css v4.1.1 swing timing adaptation — MIT — https://github.com/animate-css/animate.css — licenses/animate-css.txt
+Space Grotesk Variable — SIL Open Font License 1.1 — packaged by Fontsource — licenses/space-grotesk.txt

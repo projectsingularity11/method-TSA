@@ -55,3 +55,19 @@ Reference for pairing approachable educational illustration with a clear first a
 
 OFF+BRAND. Lando Norris. https://www.awwwards.com/sites/lando-norris
 Award-winning reference for assertive display type, a limited signal-color palette, and interaction tied to the subject.
+
+Water palette follow-up
+Unseen Studio. https://unseen.co/
+Reference for a fluid backdrop as part of the visual identity.
+
+d3-shape. https://github.com/d3/d3-shape
+Reference for mapping structured data to SVG paths and curves in the backdrop and experiment graphics.
+
+SVG Wave. https://github.com/anup-a/svgwave
+Reference for lightweight gradient SVG waves. Method uses original path geometry and CSS timing.
+
+Animate.css v4.1.1. https://github.com/animate-css/animate.css/blob/v4.1.1/source/attention_seekers/swing.css
+The wave gesture adapts the swing keyframe sequence. Pip's walking, glide, blink and mouth poses are original SVG transforms. Motion and d3-ease continue to inform and power navigation and experiment micro-interactions.
+
+Lucide. https://github.com/lucide-icons/lucide
+Source for interface controls and navigation icons. Lab diagrams and mascot artwork are original.

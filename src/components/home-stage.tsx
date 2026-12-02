@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowRight, Lightbulb } from "lucide-react";
+import { ArrowDown, Lightbulb } from "lucide-react";
 import { useState } from "react";
 import { Probability } from "./probability";
 import { Pip } from "./identity";
@@ -12,60 +11,116 @@ const hints = [
   "Lower the temperature and compare. Does one candidate now dominate?",
 ];
 
+function WaterSurface() {
+  return (
+    <svg
+      className="water-surface"
+      viewBox="0 0 1600 480"
+      preserveAspectRatio="xMidYMax slice"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="water-ink" x1="0%" x2="100%" y1="100%" y2="10%">
+          <stop stopColor="#0e100d" />
+          <stop offset=".28" stopColor="#64834e" />
+          <stop offset=".55" stopColor="#b5d49d" />
+          <stop offset=".77" stopColor="#3d5830" />
+          <stop offset="1" stopColor="#0e100d" />
+        </linearGradient>
+        <radialGradient id="water-wash">
+          <stop stopColor="#567044" stopOpacity=".46" />
+          <stop offset="1" stopColor="#0e100d" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="805" cy="331" rx="630" ry="161" fill="url(#water-wash)" />
+      <g className="water-contours" fill="none" stroke="url(#water-ink)">
+        {Array.from({ length: 16 }, (_, index) => {
+          const y = 215 + index * 13;
+          return (
+            <path
+              key={index}
+              opacity={0.22 + index * 0.025}
+              strokeWidth={index % 4 === 0 ? 1.4 : 0.8}
+              d={`M-110 ${y + 58} C190 ${y + 110} 390 ${y + 42} 570 ${y - 8} S780 ${y - 52} 930 ${y - 2} S1230 ${y + 114} 1710 ${y - 122}`}
+            />
+          );
+        })}
+      </g>
+      <ellipse
+        className="water-ring"
+        cx="800"
+        cy="320"
+        rx="93"
+        ry="13"
+        fill="none"
+        stroke="#accd97"
+        strokeOpacity=".35"
+      />
+      <ellipse
+        className="water-ring water-ring-outer"
+        cx="800"
+        cy="320"
+        rx="142"
+        ry="22"
+        fill="none"
+        stroke="#accd97"
+        strokeOpacity=".23"
+      />
+    </svg>
+  );
+}
+
 export function HomeStage() {
   const [hint, setHint] = useState(-1);
+  const [glide, setGlide] = useState(0);
   return (
-    <section
-      className="home-stage"
-      onPointerMove={(event) => {
-        if (
-          event.pointerType !== "mouse" ||
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        )
-          return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        event.currentTarget.style.setProperty(
-          "--spot-x",
-          event.clientX - bounds.left + "px",
-        );
-        event.currentTarget.style.setProperty(
-          "--spot-y",
-          event.clientY - bounds.top + "px",
-        );
-      }}
-    >
-      <div className="hero-dots" aria-hidden="true" />
-      <div className="stage-inner container">
-        <div className="hero-type">
-          <h1>Understand how AI works</h1>
-          <p>
-            Run experiments, test your reasoning, and learn when to trust an AI
-            answer.
-          </p>
-          <div className="actions">
-            <Link href="/learn/" className="button stage-primary">
-              Start learning <ArrowRight size={17} />
-            </Link>
-            <Link href="/labs/" className="button stage-secondary">
-              Explore the labs
-            </Link>
-          </div>
+    <>
+      <section className="home-stage water-hero">
+        <WaterSurface />
+        <div className="water-content">
+          <h1>Method</h1>
+          <button
+            className="water-pip"
+            type="button"
+            onClick={() => setGlide(glide + 1)}
+            aria-label="Make Pip glide"
+            title="Make Pip glide"
+          >
+            <span
+              className={glide ? "pip-glide" : "pip-arrival"}
+              key={glide}
+              aria-hidden="true"
+            >
+              <Pip mood={glide % 2 ? "ready" : "curious"} />
+            </span>
+          </button>
+          <p>Learn AI by experimenting.</p>
+          <a className="water-next" href="#prediction">
+            Try the demo <ArrowDown size={16} />
+          </a>
         </div>
-        <div className="stage-lab">
-          <Probability compact />
+      </section>
+      <section
+        className="container home-section prediction-section"
+        id="prediction"
+        aria-labelledby="prediction-title"
+      >
+        <div className="prediction-intro">
+          <h2 id="prediction-title">How does AI pick the next word?</h2>
           <div className="stage-guide">
             <button
+              type="button"
               className="pip-control"
               aria-expanded={hint >= 0}
               aria-controls="pip-home-hint"
-              onClick={() => setHint(hint < 0 ? 0 : -1)}
               aria-label={
                 hint < 0
                   ? "Show Pip’s experiment hint"
                   : "Hide Pip’s experiment hint"
               }
+              onClick={() => setHint(hint < 0 ? 0 : -1)}
             >
-              <Pip mood={hint < 0 ? "curious" : "ready"} />
+              <Pip mood={hint < 0 ? "curious" : "ready"} speaking={hint >= 0} />
               <span>
                 <Lightbulb size={13} /> {hint < 0 ? "Get a hint" : "Hide hint"}
               </span>
@@ -81,7 +136,10 @@ export function HomeStage() {
             </div>
           </div>
         </div>
-      </div>
-    </section>
+        <div className="stage-lab">
+          <Probability compact />
+        </div>
+      </section>
+    </>
   );
 }

@@ -30,64 +30,78 @@ export function MethodMark() {
   );
 }
 
-export function Pip({ mood = "curious" }: { mood?: "curious" | "ready" }) {
+export function Pip({
+  mood = "curious",
+  speaking = false,
+}: {
+  mood?: "curious" | "ready";
+  speaking?: boolean;
+}) {
   const id = useId();
   return (
-    <svg className={"pip pip-" + mood} viewBox="0 0 114 104" aria-hidden="true">
+    <svg
+      className={"pip pip-" + mood + (speaking ? " pip-speaking" : "")}
+      viewBox="0 0 160 150"
+      aria-hidden="true"
+    >
       <defs>
-        <linearGradient id={id} x2="1" y2="1">
-          <stop stopColor="#efffa9" />
-          <stop offset="1" stopColor="#a6ce4d" />
+        <linearGradient id={id} x1="10%" x2="100%" y1="0%" y2="100%">
+          <stop stopColor="#ebf5df" />
+          <stop offset=".42" stopColor="#b4d499" />
+          <stop offset="1" stopColor="#668950" />
         </linearGradient>
       </defs>
-      <ellipse cx="57" cy="94" rx="35" ry="5" fill="#10150d" opacity=".18" />
-      <path
-        d="m55 22 3-10 10-5"
+      <g
+        className="pip-legs"
         fill="none"
-        stroke="#26331b"
+        stroke="#a5c486"
+        strokeWidth="6"
+        strokeLinecap="round"
+      >
+        <path className="pip-leg-left" d="m61 112-5 15-10 2" />
+        <path className="pip-leg-right" d="m99 112 5 15 10 2" />
+      </g>
+      <g fill="#75985e" stroke="#182014" strokeWidth="3">
+        <path d="M43 79c-11-2-20 7-23 19 13 3 23-2 28-9z" />
+        <path
+          className="pip-hand"
+          d="M117 79c11-2 20 7 23 19-13 3-23-2-28-9z"
+        />
+      </g>
+      <path
+        d="M80 13c9 18 30 33 40 52 15 30-1 52-27 57C69 127 42 117 36 99 27 71 54 47 70 27c4-5 8-11 10-14Z"
+        fill={`url(#${id})`}
+        stroke="#263321"
         strokeWidth="3"
+      />
+      <path
+        d="M68 37C57 54 46 62 43 78"
+        fill="none"
+        stroke="#f4f4e9"
+        strokeOpacity=".78"
+        strokeWidth="3.5"
         strokeLinecap="round"
       />
-      <circle
-        cx="69"
-        cy="7"
-        r="4"
-        fill="#f7cc5d"
-        stroke="#26331b"
+      <path
+        d="M40 99q40 26 79-1"
+        fill="none"
+        stroke="#354f2c"
+        strokeOpacity=".46"
         strokeWidth="2"
       />
-      <path
-        d="M23 51 13 57l1 13 15 4m62-23 10 6-1 13-15 4M39 76l-5 14h15m26-14 5 14H65"
-        fill="#718d3f"
-        stroke="#26331b"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M32 35 59 21l27 14 7 28-15 20H38L21 65z"
-        fill={`url(#${id})`}
-        stroke="#26331b"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-      <path
-        d="m32 35 15 11h34l5-11M47 46l-9 37"
-        fill="none"
-        stroke="#607339"
-        opacity=".5"
-      />
-      <rect x="38" y="46" width="43" height="25" rx="11" fill="#26331b" />
-      <g className="pip-eyes" fill="#edff9f">
-        <rect x="48" y="53" width="5" height="9" rx="2.5" />
-        <rect x="66" y="53" width="5" height="9" rx="2.5" />
+      <rect x="52" y="69" width="56" height="33" rx="16" fill="#182014" />
+      <g className="pip-eyes" fill="#eef4e6">
+        <rect x="65" y="79" width="6" height="10" rx="3" />
+        <rect x="89" y="79" width="6" height="10" rx="3" />
       </g>
       {mood === "ready" && (
-        <path
-          d="M55 64q5 5 10 0"
-          stroke="#edff9f"
-          fill="none"
-          strokeWidth="1.5"
-          strokeLinecap="round"
+        <ellipse
+          className="pip-mouth"
+          cx="80"
+          cy="92"
+          rx="4"
+          ry="2"
+          fill="#eef4e6"
         />
       )}
     </svg>

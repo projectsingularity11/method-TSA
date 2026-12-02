@@ -1,11 +1,9 @@
 # Method design
 
-Method opens with a text-first composition and a compact prediction instrument. The headline uses Geist at display scale. A paper-toned dot matrix frames the instrument, with a pointer-responsive highlight for fine pointers. Students can change the prompt context, adjust temperature, draw tokens and ask Pip for a hint.
+Method opens in near-black with a cream wordmark. Pip, a droplet-shaped robot, walks into view below Method and greets visitors on hover or focus. Activating Pip plays a glide, while the hint control beside the prediction lab animates Pip's mouth. Reduced-motion preferences keep these poses static.
 
-The folded M is paired with the lowercase **method** wordmark and a single signal point. Pip is a faceted instrument companion who appears with guidance and feedback. Geist carries display and interface copy, and IBM Plex Mono marks outputs and measurements. Muted olive, slate and clay distinguish the experiment families in both color themes.
+A restrained green SVG current frames the opening. The wave runs once and settles. The next-token experiment is the first section below the fold. It retains prompt contexts, temperature and sampling.
 
-Labs use original concept diagrams as entry points. Studio controls keep results near inputs. Mission catalog rows pair each case with a visual of the work it asks students to do. Evidence, calculations and assessments remain in the case workspace.
+Black, cream and green carry the design across both modes. Charts use shape and contrast to distinguish classes. The wider Learn index lays out pathways as alternating editorial chapters with original illustrations and direct lesson links. Space Grotesk is used for Learn display type, with Geist for navigation and body text and IBM Plex Mono for measurements.
 
-Motion connects a selected route to its navigation marker, responds to simulation changes, or reveals guidance. Interaction feedback works with keyboard and touch. The interface honors reduced-motion preferences.
-
-See [design references](public/documents/design-references.txt) for attribution.
+See [design references](public/documents/design-references.txt) for sources and attribution.

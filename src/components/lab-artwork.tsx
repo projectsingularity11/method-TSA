@@ -1,20 +1,12 @@
-import { useId } from "react";
 import type { LabId } from "../content/catalog";
 
 export function LabArtwork({ id }: { id: LabId }) {
-  const dots = useId();
   return (
     <svg
       className={"lab-art lab-art-" + id}
       viewBox="0 0 360 158"
       aria-hidden="true"
     >
-      <defs>
-        <pattern id={dots} width="12" height="12" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r=".85" fill="currentColor" opacity=".21" />
-        </pattern>
-      </defs>
-      <rect width="360" height="158" fill={`url(#${dots})`} />
       <g
         className="art-subject"
         fill="none"

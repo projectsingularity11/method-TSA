@@ -154,7 +154,7 @@ function Grid({
       <svg
         viewBox="0 0 324 324"
         role="img"
-        aria-label="Decision boundary chart. Features run horizontally and vertically. Orange squares and blue circles mark labeled points."
+        aria-label="Decision boundary chart. Features run horizontally and vertically. Green squares and neutral circles mark labeled points."
         onClick={
           onPoint
             ? (event) => {
@@ -185,7 +185,7 @@ function Grid({
             y={12 + (Math.floor(index / size) * 300) / size}
             width={300 / size + 0.25}
             height={300 / size + 0.25}
-            fill={label ? "#d4754f" : "#6e97bb"}
+            fill={label ? "#719457" : "#817f79"}
             opacity=".27"
           />
         ))}
@@ -206,8 +206,8 @@ function Grid({
               y={8 + point.y * 300}
               width="8"
               height="8"
-              fill="#a64326"
-              stroke="#fff2e0"
+              fill="#567838"
+              stroke="#fff8eb"
               strokeWidth="1"
             />
           ) : (
@@ -216,8 +216,8 @@ function Grid({
               cx={12 + point.x * 300}
               cy={12 + point.y * 300}
               r="4.7"
-              fill="#285779"
-              stroke="#ecf7ff"
+              fill="#3c3b35"
+              stroke="#f7f4e9"
               strokeWidth="1"
             />
           ),
@@ -232,10 +232,10 @@ function Grid({
       </svg>
       <div className="plot-legend">
         <span>
-          <i className="dot blue-dot" /> Blue class
+          <i className="dot neutral-dot" /> Neutral class
         </span>
         <span>
-          <i className="dot orange-dot" /> Orange class
+          <i className="dot green-dot" /> Green class
         </span>
       </div>
     </div>
@@ -308,8 +308,8 @@ function Classification({ onRun }: Run) {
             value={label}
             onChange={(event) => setLabel(Number(event.target.value))}
           >
-            <option value="0">Blue</option>
-            <option value="1">Orange</option>
+            <option value="0">Neutral</option>
+            <option value="1">Green</option>
           </select>
         </label>
         <div className="actions">
@@ -378,7 +378,7 @@ function Classification({ onRun }: Run) {
           <p>
             {report
               ? "Probe predicted " +
-                (result ? "orange" : "blue") +
+                (result ? "green" : "neutral") +
                 " · " +
                 percent(report.accuracy) +
                 " accuracy on 90 unseen examples."
@@ -425,22 +425,7 @@ function Representations({ onRun }: Run) {
             " compared on an illustrative two-dimensional map"
           }
         >
-          <defs>
-            <pattern
-              id="embed-grid"
-              width="24"
-              height="24"
-              patternUnits="userSpaceOnUse"
-            >
-              <circle cx="2" cy="2" r="1" fill="var(--dim)" />
-            </pattern>
-          </defs>
-          <rect
-            width="360"
-            height="298"
-            fill="url(#embed-grid)"
-            opacity=".35"
-          />
+          <path d="M18 20V280H343" fill="none" stroke="var(--line)" />
           <line
             x1={a.x * 360}
             y1={a.y * 298}

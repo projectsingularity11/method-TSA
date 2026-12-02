@@ -1,6 +1,4 @@
-import { useId } from "react";
 export function PredictionGraph({ selected }: { selected: number }) {
-  const plotId = useId();
   const inputs = [35, 70, 105, 140, 175];
   const middle = [27, 64, 105, 146, 183];
   const outputs = [47, 87, 127, 167];
@@ -11,20 +9,9 @@ export function PredictionGraph({ selected }: { selected: number }) {
       role="img"
       aria-label="Input nodes feed intermediate representations that connect to four candidate output tokens"
     >
-      <defs>
-        <pattern
-          id={plotId}
-          width="12"
-          height="12"
-          patternUnits="userSpaceOnUse"
-        >
-          <circle cx="1" cy="1" r=".65" fill="#ddc9ac" opacity=".26" />
-        </pattern>
-      </defs>
-      <rect width="420" height="210" fill={`url(#${plotId})`} />
       <path
         d="M30 10h16m-8-8v16M382 10h16m-8-8v16M30 199h16m-8-8v16M382 199h16m-8-8v16"
-        stroke="#645e50"
+        stroke="#646250"
       />
       {inputs.flatMap((y, i) =>
         middle.map((end, j) => {
@@ -34,7 +21,7 @@ export function PredictionGraph({ selected }: { selected: number }) {
               key={i + "-" + j}
               d={`M74 ${y} C125 ${y} 148 ${end} 204 ${end}`}
               fill="none"
-              stroke={active ? "var(--plot-route, #e99463)" : "#8f806b"}
+              stroke={active ? "var(--plot-route, #9dd17b)" : "#8b886f"}
               strokeWidth={active ? 1.5 : 0.75}
               opacity={active ? 0.9 : 0.24}
             />
@@ -50,7 +37,7 @@ export function PredictionGraph({ selected }: { selected: number }) {
               className={active ? "signal-line" : undefined}
               d={`M216 ${y} C268 ${y} 291 ${end} 344 ${end}`}
               fill="none"
-              stroke={active ? "var(--plot-peak, #ffc099)" : "#9a806a"}
+              stroke={active ? "var(--plot-peak, #c7e4b4)" : "#7d9a6a"}
               strokeWidth={active ? 1.8 : 0.75}
               opacity={active ? 1 : 0.28}
             />
@@ -63,7 +50,7 @@ export function PredictionGraph({ selected }: { selected: number }) {
           cx="70"
           cy={y}
           r={i === 2 ? 5 : 3}
-          fill={i === 2 ? "var(--plot-peak, #ffb88e)" : "#a39a85"}
+          fill={i === 2 ? "var(--plot-peak, #c1e2ab)" : "#a09d88"}
         />
       ))}
       {middle.map((y, i) => (
@@ -75,7 +62,7 @@ export function PredictionGraph({ selected }: { selected: number }) {
           height="8"
           rx="1"
           fill={
-            i === 2 ? "var(--plot-peak, #ffb88e)" : "var(--plot-rest, #b37b60)"
+            i === 2 ? "var(--plot-peak, #c1e2ab)" : "var(--plot-rest, #81b360)"
           }
           transform={`rotate(45 209 ${y})`}
         />
@@ -88,7 +75,7 @@ export function PredictionGraph({ selected }: { selected: number }) {
               cy={y}
               r="10"
               fill="none"
-              stroke="var(--plot-route, #e99463)"
+              stroke="var(--plot-route, #9dd17b)"
               opacity=".65"
             />
           )}
@@ -96,7 +83,7 @@ export function PredictionGraph({ selected }: { selected: number }) {
             cx="350"
             cy={y}
             r={i === selected ? 5 : 3}
-            fill={i === selected ? "var(--plot-peak, #ffc099)" : "#ad9f89"}
+            fill={i === selected ? "var(--plot-peak, #c7e4b4)" : "#97ad89"}
           />
         </g>
       ))}
@@ -107,17 +94,6 @@ export function PredictionGraph({ selected }: { selected: number }) {
 export function PathwayFigure({ index }: { index: number }) {
   return (
     <svg viewBox="0 0 360 120" aria-hidden="true" className="path-figure">
-      <defs>
-        <pattern
-          id={"dots-" + index}
-          width="14"
-          height="14"
-          patternUnits="userSpaceOnUse"
-        >
-          <circle cx="1" cy="1" r=".8" fill="currentColor" opacity=".22" />
-        </pattern>
-      </defs>
-      <rect width="360" height="120" fill={"url(#dots-" + index + ")"} />
       {index === 0 && (
         <g fill="none" stroke="currentColor">
           <path d="M45 89H315M45 26v63" opacity=".4" />

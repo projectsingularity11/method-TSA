@@ -18,3 +18,6 @@ The exported site contacts no AI inference service. Every experiment uses author
 
 Redesign follow-up
 Codex researched animation, design gallery and learning interface references. Codex implemented the revised wordmark treatment, navigation, homepage, Pip mascot, lab artwork, token interactions and mission layouts. The d3-ease notice documents the open-source easing implementation reused in this update.
+
+Water palette follow-up
+Codex researched Unseen Studio and GitHub visual and motion references, then implemented the one-accent palette, fluid opening, droplet mascot poses, and wider curriculum. GitHub references and retained license notices are listed with the design and software credits.
