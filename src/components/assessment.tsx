@@ -1,5 +1,5 @@
 "use client";
-import { useId, useState } from "react";
+import { useId, useState, useRef, useEffect } from "react";
 import { Check, CheckCircle2, CircleAlert } from "lucide-react";
 import type { Question } from "../content/catalog";
 import { scoreAnswer } from "../lib/engine";
@@ -10,16 +10,29 @@ export function Assessment({
   disabled = false,
   lockCorrect = true,
   review = true,
+  continueWith,
+  previousAnswer,
 }: {
   question: Question;
   onResult?: (correct: boolean, choices: number[]) => void;
   disabled?: boolean;
   lockCorrect?: boolean;
   review?: boolean;
+  previousAnswer?: { correct: boolean; choices: number[] };
+  continueWith?: (correct: boolean, choices: number[]) => void;
 }) {
   const name = useId();
-  const [selected, setSelected] = useState<number[]>([]);
-  const [result, setResult] = useState<boolean | null>(null);
+  const guided = !!continueWith;
+  const [selected, setSelected] = useState<number[]>(
+    previousAnswer?.choices ?? [],
+  );
+  const [result, setResult] = useState<boolean | null>(
+    previousAnswer?.correct ?? null,
+  );
+  const continueButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (guided && result !== null) continueButton.current?.focus();
+  }, [guided, result]);
   const ordered = question.kind === "order";
   function choose(index: number) {
     if (question.kind)
@@ -39,7 +52,7 @@ export function Assessment({
     onResult?.(correct, selected);
   }
   const locked = result === true && lockCorrect;
-  const submitted = !review && result !== null;
+  const submitted = (!review || guided) && result !== null;
   return (
     <form className="assessment" onSubmit={submit}>
       <fieldset disabled={disabled || locked || submitted}>
@@ -73,42 +86,44 @@ export function Assessment({
           ))}
         </div>
       </fieldset>
-      <div className="actions assessment-buttons">
-        <button
-          className="button button-dark"
-          disabled={
-            disabled ||
-            locked ||
-            submitted ||
-            !selected.length ||
-            (ordered && selected.length !== question.choices.length)
-          }
-        >
-          {locked ? (
-            <>
-              <Check size={16} /> Answer saved
-            </>
-          ) : review ? (
-            "Check answer"
-          ) : submitted ? (
-            "Decision saved"
-          ) : (
-            "Submit decision"
-          )}
-        </button>
-        {ordered && selected.length > 0 && !locked && !submitted && (
+      {(!guided || result === null) && (
+        <div className="actions assessment-buttons">
           <button
-            type="button"
-            className="bare"
-            onClick={() => {
-              setSelected([]);
-              setResult(null);
-            }}
+            className="button button-dark"
+            disabled={
+              disabled ||
+              locked ||
+              submitted ||
+              !selected.length ||
+              (ordered && selected.length !== question.choices.length)
+            }
           >
-            Clear order
+            {locked ? (
+              <>
+                <Check size={16} /> Answer saved
+              </>
+            ) : review ? (
+              "Check answer"
+            ) : submitted ? (
+              "Decision saved"
+            ) : (
+              "Submit decision"
+            )}
           </button>
-        )}
-      </div>
+          {ordered && selected.length > 0 && !locked && !submitted && (
+            <button
+              type="button"
+              className="bare"
+              onClick={() => {
+                setSelected([]);
+                setResult(null);
+              }}
+            >
+              Clear order
+            </button>
+          )}
+        </div>
+      )}
       <div aria-live="polite">
         {result !== null &&
           (review ? (
@@ -119,10 +134,22 @@ export function Assessment({
                 ) : (
                   <CircleAlert size={17} />
                 )}{" "}
-                {result ? "Correct" : "Review the reasoning"}
+                {result
+                  ? "Correct"
+                  : guided
+                    ? "Review and try again later"
+                    : "Review the reasoning"}
               </strong>
               {ordered && !result && (
                 <p>Consider what each step needs from the step before it.</p>
+              )}
+              {guided && !result && (
+                <p>
+                  <b>{ordered ? "Correct order" : "Correct answer"}:</b>{" "}
+                  {question.correct
+                    .map((index) => question.choices[index])
+                    .join(ordered ? " → " : " · ")}
+                </p>
               )}
               {[...new Set([...selected, ...question.correct])].map((index) => (
                 <p key={index}>{question.feedback[index]}</p>
@@ -134,6 +161,16 @@ export function Assessment({
             </p>
           ))}
       </div>
+      {guided && result !== null && (
+        <button
+          type="button"
+          ref={continueButton}
+          className="button button-dark course-continue"
+          onClick={() => continueWith(result, selected)}
+        >
+          Continue
+        </button>
+      )}
     </form>
   );
 }

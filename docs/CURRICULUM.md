@@ -13,3 +13,9 @@ Use the mission cases after the relevant lessons. The evidence audit is a synthe
 Course checks include multi-select, ordering, evidence and source selection, classification, scenario decisions, and structured transfer. Students receive specific reasoning after submissions. Written mission reasoning is self-assessed against a case rubric, while the accompanying decision is scored deterministically.
 
 For facilitated instruction, have students record settings and results on paper during investigations. Ask them to explain one surprising outcome, identify a limitation of the model, and propose a follow-up evaluation. For independent study, the concept map links a difficult idea back to its prerequisites.
+
+## Guided practice
+
+Each pathway starts with an available lesson. Completing a session unlocks the next lesson in that pathway. Lesson notes remain readable from direct links. A session introduces a worked example, then presents one exercise at a time. Lessons with a browser lab include an experiment before the question queue.
+
+Missed exercises go to the end of the current lesson and also enter the course-wide mistake review. Clearing an exercise there takes it out of review. Checkpoints, checked answers and mistakes are saved in the existing progress record, including in JSON backup. A completion screen shows first-try accuracy and the longest correct-answer run.

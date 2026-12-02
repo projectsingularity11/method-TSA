@@ -1,13 +1,13 @@
+import {
+  CourseOverview,
+  LessonPath,
+  LessonSession,
+  MistakeReview,
+} from "../../components/course-session";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BookOpen,
-  Clock,
-  FileText,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, FileText } from "lucide-react";
 import {
   labs,
   modules,
@@ -22,11 +22,10 @@ import { pages } from "../../lib/routes";
 import {
   Breadcrumb,
   LabWorkspace,
-  LessonWorkspace,
   MissionWorkspace,
   PageIntro,
 } from "../../components/workspaces";
-import { LabStatus, LessonStatus } from "../../components/status";
+import { LabStatus } from "../../components/status";
 import { ProgressPage } from "../../components/progress-ui";
 import { Glossary } from "../../components/glossary-ui";
 import { LabArtwork, MissionArtwork } from "../../components/lab-artwork";
@@ -102,9 +101,10 @@ export default async function Route({ params }: Props) {
   const { slug } = await params;
   const [route, middle, leaf] = slug;
   if (!pages.some((item) => item.slug.join("/") === slug.join("/"))) notFound();
+  if (route === "learn" && middle === "review") return <MistakeReview />;
   if (route === "learn" && leaf)
     return (
-      <LessonWorkspace
+      <LessonSession
         key={leaf}
         lesson={lessons.find((item) => item.id === leaf)!}
       />
@@ -144,28 +144,7 @@ export default async function Route({ params }: Props) {
             </Link>
           ))}
         </nav>
-        <div className="listing">
-          {items.map((item, i) => (
-            <Link
-              key={item.id}
-              href={"/learn/" + item.module + "/" + item.id + "/"}
-            >
-              <span className="list-index">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <h2>{item.title}</h2>
-                <p>{item.objective}</p>
-              </div>
-              <span className="list-tail">
-                <LessonStatus id={item.id} />
-                <span>
-                  <Clock size={15} /> {item.minutes} min
-                </span>
-              </span>
-            </Link>
-          ))}
-        </div>
+        <LessonPath items={items} />
       </div>
     );
   }
@@ -174,6 +153,7 @@ export default async function Route({ params }: Props) {
       <div className="container page learn-index">
         <Breadcrumb items={[["Learn"]]} />
         <PageIntro title="Learn" />
+        <CourseOverview />
         <div className="curriculum-spread">
           {modules.map((item, index) => (
             <article className="curriculum-chapter" key={item.id}>
@@ -184,18 +164,9 @@ export default async function Route({ params }: Props) {
                 <span className="path-meta">{item.name}</span>
                 <h2>{item.title}</h2>
                 <p>{item.description}</p>
-                <ol>
-                  {lessons
-                    .filter((entry) => entry.module === item.id)
-                    .map((entry) => (
-                      <li key={entry.id}>
-                        <Link href={"/learn/" + item.id + "/" + entry.id + "/"}>
-                          {entry.title}
-                        </Link>
-                        <LessonStatus id={entry.id} />
-                      </li>
-                    ))}
-                </ol>
+                <LessonPath
+                  items={lessons.filter((entry) => entry.module === item.id)}
+                />
                 <Link className="text-link" href={"/learn/" + item.id + "/"}>
                   Open pathway
                 </Link>

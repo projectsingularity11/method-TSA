@@ -3,6 +3,12 @@ import { create } from "zustand";
 import { z } from "zod";
 import { labs } from "../content/catalog";
 import { lessons } from "../content/lessons";
+import {
+  checkpointSchema,
+  exerciseIds,
+  type Checkpoint,
+  type ExerciseId,
+} from "./course";
 import { missions } from "../content/missions";
 
 const timestamp = z.string().datetime();
@@ -20,6 +26,11 @@ const progressSchema = z.object({
         completed: timestamp.optional(),
         transferred: timestamp.optional(),
         attempts: z.number().int().nonnegative(),
+        checkpoint: checkpointSchema.optional(),
+        mistakes: z
+          .array(z.enum(exerciseIds))
+          .max(exerciseIds.length)
+          .optional(),
       })
       .refine(
         (item) =>
@@ -75,6 +86,12 @@ type Store = {
   reset: () => void;
   lesson: (id: string, action: Action) => void;
   lab: (id: string) => void;
+  checkpoint: (
+    id: string,
+    next: Checkpoint,
+    answer?: { exercise: ExerciseId; correct: boolean },
+  ) => void;
+  reviewMistake: (id: string, exercise: ExerciseId) => void;
   mission: (id: string, score: number, transfer: boolean) => void;
 };
 export const useProgress = create<Store>((set, get) => ({
@@ -120,6 +137,43 @@ export const useProgress = create<Store>((set, get) => ({
       if (action === "passed" && entry.practiced) entry.completed ??= date;
     }
     replace({ ...data, lessons: { ...data.lessons, [id]: entry } });
+  },
+  checkpoint: (id, next, answer) => {
+    get().load();
+    const { data, replace } = get();
+    const now = new Date().toISOString();
+    const entry = {
+      ...(data.lessons[id] ?? { started: now, attempts: 0 }),
+      checkpoint: next,
+    };
+    if (answer) {
+      if (answer.exercise === "check") entry.attempts++;
+      if (!answer.correct)
+        entry.mistakes = [
+          ...new Set([...(entry.mistakes ?? []), answer.exercise]),
+        ];
+    }
+    if (!next.queue.length) {
+      entry.practiced ??= now;
+      entry.completed ??= now;
+      entry.transferred ??= now;
+    }
+    replace({ ...data, lessons: { ...data.lessons, [id]: entry } });
+  },
+  reviewMistake: (id, exercise) => {
+    const { data, replace } = get();
+    const entry = data.lessons[id];
+    if (!entry?.mistakes?.includes(exercise)) return;
+    replace({
+      ...data,
+      lessons: {
+        ...data.lessons,
+        [id]: {
+          ...entry,
+          mistakes: entry.mistakes.filter((item) => item !== exercise),
+        },
+      },
+    });
   },
   lab: (id) => {
     get().load();

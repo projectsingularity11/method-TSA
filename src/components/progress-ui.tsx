@@ -187,10 +187,7 @@ export function ProgressPage() {
               {next.title} <ArrowRight size={17} />
             </Link>
           ) : nextTransfer ? (
-            <Link
-              className="text-link"
-              href={lessonUrl(nextTransfer) + "#transfer"}
-            >
+            <Link className="text-link" href={lessonUrl(nextTransfer)}>
               Transfer practice for {nextTransfer.title}{" "}
               <ArrowRight size={17} />
             </Link>

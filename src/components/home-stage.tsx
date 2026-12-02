@@ -21,15 +21,15 @@ function WaterSurface() {
     >
       <defs>
         <linearGradient id="water-ink" x1="0%" x2="100%" y1="100%" y2="10%">
-          <stop stopColor="#0e100d" />
-          <stop offset=".28" stopColor="#64834e" />
-          <stop offset=".55" stopColor="#b5d49d" />
-          <stop offset=".77" stopColor="#3d5830" />
-          <stop offset="1" stopColor="#0e100d" />
+          <stop stopColor="#0d0f10" />
+          <stop offset=".28" stopColor="#496b88" />
+          <stop offset=".55" stopColor="#98bbd9" />
+          <stop offset=".77" stopColor="#2c465c" />
+          <stop offset="1" stopColor="#0d0f10" />
         </linearGradient>
         <radialGradient id="water-wash">
-          <stop stopColor="#567044" stopOpacity=".46" />
-          <stop offset="1" stopColor="#0e100d" stopOpacity="0" />
+          <stop stopColor="#405c74" stopOpacity=".46" />
+          <stop offset="1" stopColor="#0d0f10" stopOpacity="0" />
         </radialGradient>
       </defs>
       <ellipse cx="805" cy="331" rx="630" ry="161" fill="url(#water-wash)" />
@@ -53,7 +53,7 @@ function WaterSurface() {
         rx="93"
         ry="13"
         fill="none"
-        stroke="#accd97"
+        stroke="#92b4d2"
         strokeOpacity=".35"
       />
       <ellipse
@@ -63,7 +63,7 @@ function WaterSurface() {
         rx="142"
         ry="22"
         fill="none"
-        stroke="#accd97"
+        stroke="#92b4d2"
         strokeOpacity=".23"
       />
     </svg>
@@ -77,6 +77,13 @@ export function HomeStage() {
     <>
       <section className="home-stage water-hero">
         <WaterSurface />
+        <div className="hero-bubbles" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
         <div className="water-content">
           <h1>Method</h1>
           <button

@@ -21,15 +21,30 @@ test("every static learning page and support page renders directly", async ({
 test("learner demonstrates and transfers a concept, reloads, and moves progress via JSON", async ({
   page,
 }) => {
+  await page.goto("/learn/foundations/learning-from-data/");
+  await expect(
+    page.getByText("to unlock this lesson.", { exact: false }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start lesson" })).toHaveCount(
+    0,
+  );
   await page.goto("/learn/foundations/what-is-ai/");
-  await answer(page, "#practice", ["Generative system"]);
-  await answer(page, "#check", [
+  await page.getByRole("button", { name: "Start lesson" }).click();
+  await answer(page, ".course-screen", ["Generative system"]);
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await answer(page, ".course-screen", ["A timer sounds after 60 seconds"]);
+  await page.reload();
+  await expect(page.getByText("Correct", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await answer(page, ".course-screen", [
     "Its parameters were fit using examples",
     "It predicts for unseen examples using those learned parameters",
   ]);
-  await answer(page, "#transfer", [
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await answer(page, ".course-screen", [
     "The second kiosk uses labeled examples to learn how to handle new descriptions",
   ]);
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
   await expect(
     page.getByText("Concept mastered", { exact: true }),
   ).toBeVisible();
@@ -426,4 +441,39 @@ test("the Method wordmark opens above the experiment and Pip can glide", async (
   await expect(pip.locator(".pip-glide")).toBeVisible();
   await page.getByRole("link", { name: "Try the demo" }).click();
   await expect(page).toHaveURL(/#prediction$/);
+});
+
+test("a missed answer returns at the end and remains available in the review", async ({
+  page,
+}) => {
+  await page.goto("/learn/foundations/what-is-ai/");
+  await page.getByRole("button", { name: "Start lesson" }).click();
+  await page.getByText("Sensor reading", { exact: true }).click();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(page.getByText("Review and try again later")).toBeVisible();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await answer(page, ".course-screen", ["A timer sounds after 60 seconds"]);
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await answer(page, ".course-screen", [
+    "Its parameters were fit using examples",
+    "It predicts for unseen examples using those learned parameters",
+  ]);
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await answer(page, ".course-screen", [
+    "The second kiosk uses labeled examples to learn how to handle new descriptions",
+  ]);
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Try that again" }),
+  ).toBeVisible();
+  await answer(page, ".course-screen", ["Generative system"]);
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(page.getByText("75%", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Review mistakes" }).click();
+  await expect(page.getByText("1 exercise remaining")).toBeVisible();
+  await answer(page, ".course-screen", ["Generative system"]);
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "You’re all caught up" }),
+  ).toBeVisible();
 });

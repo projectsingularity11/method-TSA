@@ -21,3 +21,6 @@ Codex researched animation, design gallery and learning interface references. Co
 
 Water palette follow-up
 Codex researched Unseen Studio and GitHub visual and motion references, then implemented the one-accent palette, fluid opening, droplet mascot poses, and wider curriculum. GitHub references and retained license notices are listed with the design and software credits.
+
+Guided practice follow-up
+Codex researched the lesson and mistake-review loop, built the local guided course player and checkpoint logic, authored reinforcement questions and updated the brand palette, mascot mark and visual feedback.

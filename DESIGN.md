@@ -1,9 +1,9 @@
 # Method design
 
-Method opens in near-black with a cream wordmark. Pip, a droplet-shaped robot, walks into view below Method and greets visitors on hover or focus. Activating Pip plays a glide, while the hint control beside the prediction lab animates Pip's mouth. Reduced-motion preferences keep these poses static.
+Pip is Method's droplet robot and primary brand symbol. The homepage uses a dark blue-black surface, cream typography, slow current shapes and a brief set of rising bubbles. Activating Pip plays a glide. Reduced-motion preferences preserve static poses.
 
-A restrained green SVG current frames the opening. The wave runs once and settles. The next-token experiment is the first section below the fold. It retains prompt contexts, temperature and sampling.
+Learning uses a pathway timeline and a focused exercise surface. The blue progress indicator reflects correctly completed questions. A single prompt, large choices, immediate feedback and a Continue action separate decisions from navigation. A learner unlocks the next lesson in each pathway by completing the current one. Missed exercises return in the same lesson and remain available in the separate review. Existing lesson notes and simulations support the exercise sequence.
 
-Black, cream and green carry the design across both modes. Charts use shape and contrast to distinguish classes. The wider Learn index lays out pathways as alternating editorial chapters with original illustrations and direct lesson links. Space Grotesk is used for Learn display type, with Geist for navigation and body text and IBM Plex Mono for measurements.
+Blue is the accent across both themes. The class charts use contrast and shape. Space Grotesk is used for Learn display type, Geist for interface text and IBM Plex Mono for measurements.
 
 See [design references](public/documents/design-references.txt) for sources and attribution.

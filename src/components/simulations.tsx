@@ -154,7 +154,7 @@ function Grid({
       <svg
         viewBox="0 0 324 324"
         role="img"
-        aria-label="Decision boundary chart. Features run horizontally and vertically. Green squares and neutral circles mark labeled points."
+        aria-label="Decision boundary chart. Features run horizontally and vertically. Blue squares and neutral circles mark labeled points."
         onClick={
           onPoint
             ? (event) => {
@@ -185,7 +185,7 @@ function Grid({
             y={12 + (Math.floor(index / size) * 300) / size}
             width={300 / size + 0.25}
             height={300 / size + 0.25}
-            fill={label ? "#719457" : "#817f79"}
+            fill={label ? "#527899" : "#817f79"}
             opacity=".27"
           />
         ))}
@@ -206,7 +206,7 @@ function Grid({
               y={8 + point.y * 300}
               width="8"
               height="8"
-              fill="#567838"
+              fill="#325a7e"
               stroke="#fff8eb"
               strokeWidth="1"
             />
@@ -235,7 +235,7 @@ function Grid({
           <i className="dot neutral-dot" /> Neutral class
         </span>
         <span>
-          <i className="dot green-dot" /> Green class
+          <i className="dot blue-class-dot" /> Blue class
         </span>
       </div>
     </div>
@@ -309,7 +309,7 @@ function Classification({ onRun }: Run) {
             onChange={(event) => setLabel(Number(event.target.value))}
           >
             <option value="0">Neutral</option>
-            <option value="1">Green</option>
+            <option value="1">Blue</option>
           </select>
         </label>
         <div className="actions">
@@ -378,7 +378,7 @@ function Classification({ onRun }: Run) {
           <p>
             {report
               ? "Probe predicted " +
-                (result ? "green" : "neutral") +
+                (result ? "blue" : "neutral") +
                 " · " +
                 percent(report.accuracy) +
                 " accuracy on 90 unseen examples."

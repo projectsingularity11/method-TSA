@@ -3,6 +3,7 @@ import { lessons } from "../content/lessons";
 import { missions } from "../content/missions";
 export const pages = [
   { slug: ["learn"], title: "Learn" },
+  { slug: ["learn", "review"], title: "Review mistakes" },
   ...modules.map((module) => ({
     slug: ["learn", module.id],
     title: module.title,

@@ -6,6 +6,7 @@ import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
 import "./method-design.css";
+import "./course.css";
 import { siteOrigin } from "../lib/site-origin";
 import { Header, Footer } from "../components/shell";
 export const metadata: Metadata = {

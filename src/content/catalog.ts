@@ -116,8 +116,8 @@ export const labs = [
     model:
       "The chart evaluates k-nearest neighbors at each grid cell using two synthetic features. Fixed held-out examples estimate performance for this toy distribution.",
     prediction:
-      "If the three nearest points have labels neutral, neutral, and green, what does k = 3 predict?",
-    choices: ["Green", "Neutral", "An even tie"],
+      "If the three nearest points have labels neutral, neutral, and blue, what does k = 3 predict?",
+    choices: ["Blue", "Neutral", "An even tie"],
     answer: 1,
     explanation:
       "Neutral has two out of three votes. A distant cluster outside the nearest three has no vote.",

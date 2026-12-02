@@ -108,14 +108,14 @@ const entries: [string, string, string, string?, number?][] = [
   [
     "Decision boundary",
     "Where a classifier changes its prediction in feature space.",
-    "Crossing a plotted boundary changes neutral to green.",
+    "Crossing a plotted boundary changes neutral to blue.",
     "",
     1,
   ],
   [
     "Nearest neighbors",
     "A method using labels of nearby reference examples for prediction.",
-    "Two of three neighbors vote green.",
+    "Two of three neighbors vote blue.",
     "KNN k-nearest neighbors",
     1,
   ],
